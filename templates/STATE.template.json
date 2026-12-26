@@ -1,0 +1,11 @@
+{
+  "course_title": "示例课程名称",
+  "learner_baseline_skip_list": [],
+  "current_lecture_id": "L01",
+  "branch_stack": [],
+  "completed_lectures": [],
+  "pending_questions": [],
+  "master_coursebook_path": "MASTER_COURSEBOOK.md",
+  "auto_sync_after_every_turn": true,
+  "history": []
+}

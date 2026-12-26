@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!--
+  Deep Seminar Skill — Self-Contained Interactive Visual Patterns Template
+  Compatible with T3 Code `html_preview` -> `html_render` (:root CSS variables, no outer body background/card)
+  and standalone browser / Playwright PNG export.
+-->
+<style>
+  :root {
+    --bg-fallback: #0b1220;
+    --fg-fallback: #f1f5f9;
+    --card-fallback: rgba(30, 41, 59, 0.72);
+    --sec-fallback: rgba(51, 65, 85, 0.55);
+    --border-fallback: rgba(148, 163, 184, 0.28);
+    --pri-fallback: #3b82f6;
+    --ok-fallback: #10b981;
+    --warn-fallback: #f59e0b;
+    --err-fallback: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .seminar-wrap {
+    display: flex; flex-direction: column; gap: 14px; width: 100%;
+    font-family: var(--font-sans, "Microsoft YaHei UI", system-ui, sans-serif);
+    color: var(--foreground, var(--fg-fallback));
+  }
+  .box {
+    background: var(--card, var(--card-fallback));
+    border: 1px solid var(--border, var(--border-fallback));
+    border-radius: var(--radius, 12px);
+    padding: 16px;
+  }
+  .title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .sub { font-size: 13px; opacity: 0.84; line-height: 1.55; }
+  .slider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+  .ctrl label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; font-weight: 600; }
+  .ctrl input[type=range] { width: 100%; cursor: pointer; }
+  .meter-track {
+    width: 100%; height: 18px; border-radius: var(--radius, 9px);
+    background: var(--secondary, var(--sec-fallback)); overflow: hidden; margin-top: 8px;
+  }
+  .meter-fill { height: 100%; transition: width 0.15s ease; }
+  .toggle-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .btn {
+    padding: 6px 12px; border-radius: var(--radius, 8px);
+    border: 1px solid var(--border, var(--border-fallback));
+    background: var(--secondary, var(--sec-fallback));
+    color: var(--foreground, var(--fg-fallback));
+    font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .btn.active {
+    background: var(--primary, var(--pri-fallback));
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, var(--pri-fallback));
+  }
+</style>
+</head>
+<body>
+<div class="seminar-wrap">
+  <!-- Pattern A: Explorable Parameter Slider Sandbox -->
+  <div class="box">
+    <div class="title">🎛️ 模式示范 1：可探索参数滑块沙盘（以信息压缩脉冲 I = (ΔC − 冗余) ÷ Δt 为例）</div>
+    <div class="sub">亲手拖动“多嘴解释冗余”与“读者消解耗时 Δt”，直观感受为什么多写五个字或用冷门词会让脉冲瞬间跌破点火阈值（15 bits/s）：</div>
+    <div class="slider-grid">
+      <div class="ctrl">
+        <label><span>✂️ 作者多嘴解释冗余</span><span id="redVal">0 bits</span></label>
+        <input id="redSlider" type="range" min="0" max="20" step="2" value="0" oninput="recalc()">
+      </div>
+      <div class="ctrl">
+        <label><span>⏱️ 读者理解消解耗时 Δt</span><span id="dtVal">0.8 秒</span></label>
+        <input id="dtSlider" type="range" min="0.4" max="4.0" step="0.2" value="0.8" oninput="recalc()">
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;font-size:13.5px;font-weight:700">
+      <span id="verdictText">✅ 冲破 VmPFC 阈值：干脆发笑</span>
+      <span id="scoreText">I = 30.0 bits/s</span>
+    </div>
+    <div class="meter-track"><div id="meterFill" class="meter-fill" style="width:100%;background:var(--success, var(--ok-fallback))"></div></div>
+  </div>
+
+  <!-- Pattern B: 1:1 Minimal-Edit Diff Toggle -->
+  <div class="box">
+    <div class="title">🔬 模式示范 2：1:1 最小改动切换器（对比先行 Contrast-First）</div>
+    <div class="toggle-row">
+      <button class="btn active" id="bGood" onclick="showVer(true)">😂 留白原版（暗中假设成立）</button>
+      <button class="btn" id="bBad" onclick="showVer(false)">😐 明牌改坏版（提前剧透说破）</button>
+    </div>
+    <div id="quoteBox" class="sub" style="padding:12px;border-radius:var(--radius,8px);background:var(--secondary,var(--sec-fallback));font-size:13.5px">
+      “我买了一台跑步机，现在我每天最大的运动量就是<b>往上挂衣服</b>。” → 前半句诱使读者自己脑补健身画面 H₀，最后五字翻转。
+    </div>
+  </div>
+</div>
+
+<script>
+function recalc() {
+  const red = parseFloat(document.getElementById('redSlider').value);
+  const dt = parseFloat(document.getElementById('dtSlider').value);
+  document.getElementById('redVal').textContent = red + ' bits';
+  document.getElementById('dtVal').textContent = dt.toFixed(1) + ' 秒';
+  const netC = Math.max(2, 24 - red);
+  const score = netC / dt;
+  document.getElementById('scoreText').textContent = 'I = ' + score.toFixed(1) + ' bits/s';
+  const pct = Math.min(100, Math.round((score / 30) * 100));
+  const fill = document.getElementById('meterFill');
+  fill.style.width = pct + '%';
+  const v = document.getElementById('verdictText');
+  if (score >= 15) {
+    fill.style.background = 'var(--success, #10b981)';
+    v.textContent = '✅ 冲破 VmPFC 点火阈值：干脆响亮';
+  } else if (score >= 8) {
+    fill.style.background = 'var(--warning, #f59e0b)';
+    v.textContent = '⚠️ 跌入温吞区：包袱闷响泄气';
+  } else {
+    fill.style.background = 'var(--destructive, #ef4444)';
+    v.textContent = '❌ 低于点火阈值：彻底冷场（变工作汇报或烧脑谜语）';
+  }
+}
+function showVer(good) {
+  document.getElementById('bGood').classList.toggle('active', good);
+  document.getElementById('bBad').classList.toggle('active', !good);
+  document.getElementById('quoteBox').innerHTML = good
+    ? '“我买了一台跑步机，现在我每天最大的运动量就是<b>往上挂衣服</b>。” → 前半句诱使读者自己脑补健身画面 H₀，最后五字翻转。'
+    : '“我<b>本来以为</b>买台跑步机能督促自己减肥，<b>结果没跑几次</b>，发现扶手适合挂衣服。” → 提前说破默认假设 + 填死留白，排错奖赏归零。';
+}
+</script>
+</body>
+</html>
