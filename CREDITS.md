@@ -24,8 +24,8 @@
    - **致谢贡献**：System Skill Pattern（`SKILL.md + 状态数据库/JSON + 自动同步脚本`），让技能脱离单次聊天上下文限制，实现跨会话长程演进。
 8. **[`nagisanzenin/engram`](https://github.com/nagisanzenin/engram)**（MITNC-1.0 · 仅致谢其公开文档系统梳理的教育心理学原理，零代码引用）
    - **致谢贡献**：门槛概念（Threshold Concepts）优先排课、对比先行（Contrast-First）破除流畅度错觉、反讨好客观反馈准则，以及在充足算力下将“温和授课导师”与“独立盲审考官”分权隔离的架构思想。
-9. **[`explorableexplanations`](https://github.com/explorableexplanations/explorableexplanations.github.io)**（Bret Victor & Nicky Case 社区，CC0-1.0）& **[`idyll-lang/idyll`](https://github.com/idyll-lang/idyll)**（MIT License）
-   - **致谢贡献**：可探索解释（Explorable Explanations）设计范式——让学习者亲手拨动参数滑块、观察阈值突破与曲线塌缩，在主动预测与试错中内化公式。
+9. **[`explorableexplanations`](https://github.com/explorableexplanations/explorableexplanations.github.io)**（Bret Victor & Nicky Case 社区，CC0-1.0）、**[`seeingtheory/Seeing-Theory`](https://github.com/seeingtheory/Seeing-Theory)**（布朗大学概率统计可视化标杆）、**[`ncase/trust`](https://github.com/ncase/trust)** & **[`ncase/polygons`](https://github.com/ncase/polygons)**（CC0-1.0）、**[`blob42/awesome-explorables`](https://github.com/blob42/awesome-explorables)** & **[`idyll-lang/idyll`](https://github.com/idyll-lang/idyll)**（MIT License）
+   - **致谢贡献**：可探索解释（Explorable Explanations）与“先玩滑块、再看结论（Play Before Explain）”设计范式——把导致反直觉的旋钮（如截断长度、杠杆倍数）直接做成滑块，让学习者亲手拨动、亲眼看曲线爬升或塌缩，用 5 秒交互取代 500 字绕圈文字。
 10. **同系列姊妹开源项目**：**[`goupenguin/zpd-daily-reading-skill`](https://github.com/goupenguin/zpd-daily-reading-skill)**（MIT · 最近发展区起点校准与去 AI 腔红线）& **[`goupenguin/gemini-art-standards`](https://github.com/goupenguin/gemini-art-standards)**（高对比零重叠视觉排版规范）。
 
 ---

@@ -79,7 +79,8 @@ flowchart LR
 - [PROMPT.md](PROMPT.md)：三段开箱即用的技术提示词（满配教研组版 / 单窗口版 / 续讲与原典加餐版）
 - [CREDITS.md](CREDITS.md)：开源项目署名致谢与多媒体学习科学文献清单
 - [examples/Sample_Lecture_Benign_Violation.md](examples/Sample_Lecture_Benign_Violation.md)：公开实战样章（良性冒犯与心理距离双向定律）
-- [references/plain-language-fast-learning.md](references/plain-language-fast-learning.md)：充足 Token 下的「说人话 + 三层渐进速读 + 方案 C 图文 + 隐形复考」升级手册
+- [references/plain-language-fast-learning.md](references/plain-language-fast-learning.md)：充足 Token 下的「说人话 + 防剧透预测试 + 深层去 AI 味」升级手册
+- [references/explanation-clarity-playbook.md](references/explanation-clarity-playbook.md)：把反直觉复杂概念讲清楚的 4 条规矩（极限先行 · 滑块替文字 · 禁绕路编故事 · 实操重头戏）
 - [references/blind-assessor-rubric.md](references/blind-assessor-rubric.md)：独立盲审助教验卷规范与反讨好三禁
 - [references/unit-review-podcast.md](references/unit-review-podcast.md)：单元结项 8 分钟通勤双人复盘对话稿规范
 - [templates/INTERACTIVE_VISUAL_PATTERNS.html](templates/INTERACTIVE_VISUAL_PATTERNS.html)：5 类零依赖主题自适应交互图示完整母版
