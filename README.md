@@ -2,7 +2,7 @@
 
 > 把任何陌生或硬核的新领域，变成一门**「一手原典交锋 + 对话框原生交互图表 + 自动合订单文件总讲义」**的大学研讨课。彻底告别三分钟营销号快餐科普、丑陋拼凑的 ASCII 字符框图与“读着很顺、合上全忘”的流畅度错觉。
 
-[为什么采用“内嵌交互图 + 原典研讨课”](#一学一个新领域到底用什么媒介形式最科学) · [直接复制技术提示词](PROMPT.md) · [Agent Skill 规范](SKILL.md) · [5 类交互图示母版](templates/INTERACTIVE_VISUAL_PATTERNS.html) · [开源致谢与学术署名](CREDITS.md)
+[为什么采用“内嵌交互图 + 原典研讨课”](#一学一个新领域到底用什么媒介形式最科学) · [直接复制技术提示词](PROMPT.md) · [Agent Skill 规范](SKILL.md) · [公开样章（第三讲）](examples/Sample_Lecture_Benign_Violation.md) · [5 类交互图示母版](templates/INTERACTIVE_VISUAL_PATTERNS.html) · [开源致谢与学术署名](CREDITS.md)
 
 ---
 
@@ -19,16 +19,17 @@
 
 ---
 
-## 🚀 二、如果给足 Token，这套讲课技能在后台怎么运转？（四角色大学教研组架构）
+## 🚀 二、如果给足 Token，这套讲课技能在后台怎么运转？（五角色大学教研组 + 极致好读速学架构）
 
-普通单轮提示词让一个模型边想边吐字，难免凭印象编造论文细节或对学生无脑吹捧。在 Token 充裕的 Agent 环境（T3 Code / Claude Code / Codex / Antigravity）中，本技能开启 **四角色教研组流水线**：
+普通单轮提示词让一个模型边想边吐字，难免凭印象编造论文细节、掉进学术翻译腔，或对学生无脑吹捧。在 Token 充裕的 Agent 环境（T3 Code / Claude Code / Codex / Antigravity）中，本技能开启 **五角色教研组流水线**——**把多出来的 Token 烧在后台考据、代码验算、大白话脱敏改写与出图自检上，换前台花一半时间吸收双倍密度**（详见 [references/plain-language-fast-learning.md](references/plain-language-fast-learning.md)）：
 
 ```mermaid
 flowchart LR
-    A["1. 原典考据员<br/>(联网核实论文实验设计/样本/反驳)"] --> B["2. 费曼-原典主讲教授<br/>(最小反例 → 旧死结 → 先机制后命名 → 盲区批判)"]
-    B --> C["3. 交互图示与视觉质检师<br/>(内嵌交互HTML + 2x离线PNG + 截图零重叠自检)"]
-    C --> D["4. 独立盲审助教 & 总册书记员<br/>(脱离寒暄客观批改思考题 + 自动归并总讲义)"]
-    D -->|"支持随时插问加开原典支线专章 (L01b)"| A
+    A["1. 原典考据与验算员<br/>(联网核实实验/样本 + 代码实算)"] --> B["2. 费曼-原典主讲教授<br/>(30秒抓手 → 微预测试 → 六步原典 → 行动小抄)"]
+    B --> C["3. 大白话编辑与脱敏官<br/>(每段≤4行 · 拆碎翻译腔 · 压水30%)"]
+    C --> D["4. 图示工程师与视觉质检<br/>(正文原位2x静图 + 顶部单交互沙盒 · 零重叠自检)"]
+    D --> E["5. 独立盲审助教 & 书记员<br/>(脱离寒暄验卷 + 隐形间隔复考 + 自动总讲义)"]
+    E -->|"支持随时插问加开原典支线专章 (L01b)"| A
 ```
 
 ### 融合自开源社区的 6 项核心教学机制（完整署名见 [CREDITS.md](CREDITS.md)）
@@ -77,7 +78,11 @@ flowchart LR
 - [SKILL.md](SKILL.md)：标准 Agent Skill 完整规范
 - [PROMPT.md](PROMPT.md)：三段开箱即用的技术提示词（满配教研组版 / 单窗口版 / 续讲与原典加餐版）
 - [CREDITS.md](CREDITS.md)：开源项目署名致谢与多媒体学习科学文献清单
-- [templates/INTERACTIVE_VISUAL_PATTERNS.html](templates/INTERACTIVE_VISUAL_PATTERNS.html)：零依赖主题自适应交互图示母版（含可拖动参数滑块沙盘与 1:1 最小改动切换器）
+- [examples/Sample_Lecture_Benign_Violation.md](examples/Sample_Lecture_Benign_Violation.md)：公开实战样章（良性冒犯与心理距离双向定律）
+- [references/plain-language-fast-learning.md](references/plain-language-fast-learning.md)：充足 Token 下的「说人话 + 三层渐进速读 + 方案 C 图文 + 隐形复考」升级手册
+- [references/blind-assessor-rubric.md](references/blind-assessor-rubric.md)：独立盲审助教验卷规范与反讨好三禁
+- [references/unit-review-podcast.md](references/unit-review-podcast.md)：单元结项 8 分钟通勤双人复盘对话稿规范
+- [templates/INTERACTIVE_VISUAL_PATTERNS.html](templates/INTERACTIVE_VISUAL_PATTERNS.html)：5 类零依赖主题自适应交互图示完整母版
 - [templates/MASTER_COURSEBOOK.template.md](templates/MASTER_COURSEBOOK.template.md)：每轮对话自动归并的单文件总讲义模板
 - [templates/STATE.template.json](templates/STATE.template.json)：零上下文断点续课与支线深潜状态模板
 - [LICENSE](LICENSE)：MIT License
